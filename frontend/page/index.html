@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sync with Ente</title>
+  <link rel="icon" type="image/png" href="/assets/app-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <img class="app-icon" src="/assets/app-icon.png" alt="" width="56" height="56">
+      <h1>Sync with Ente</h1>
+    </header>
+    <p id="status">Reading sync link&hellip;</p>
+    <p id="pair-id" class="muted"></p>
+
+    <form id="pair-code-form" hidden>
+      <label for="pair-code">Code shown on the watch</label>
+      <input id="pair-code" autocomplete="off" autocapitalize="characters"
+        spellcheck="false" maxlength="9" placeholder="XXXX XXXX">
+      <button type="submit">Continue</button>
+    </form>
+
+    <section id="form" hidden>
+      <label for="server">Ente server</label>
+      <input id="server" type="url" autocomplete="off" spellcheck="false"
+        value="https://api.ente.com">
+
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password">
+
+      <div id="code-group" hidden>
+        <label for="code" id="code-label">Authenticator code</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" spellcheck="false">
+      </div>
+
+      <p class="muted">
+        The page logs in to Ente directly from this browser. The password stays
+        here; only the encrypted codes are sent to this service.
+      </p>
+      <button id="login" type="button">Log in and send to watch</button>
+    </section>
+  </main>
+  <script src="/vendor/libsodium-sumo.js"></script>
+  <script src="/vendor/libsodium-wrappers.js"></script>
+  <script type="module" src="/app.js?v=3"></script>
+</body>
+</html>
